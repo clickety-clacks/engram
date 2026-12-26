@@ -19,4 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify shared runner discovery and staging
+        if: matrix.component == 'cli'
+        run: bash e2e/setup-journey.sh
       - run: bash e2e/journeys.sh "$(git rev-parse HEAD)" "${{ matrix.component }}"
