@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Submit all three journeys to one disposable shared Linux allocation.
+set -euo pipefail
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+"$(dirname "$0")/setup" "$stage"
+sh "$stage/org-e2e/run" linux "$@"

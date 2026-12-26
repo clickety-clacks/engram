@@ -1,0 +1,22 @@
+name: Engram E2E
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  journeys:
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [cli, npm, proof]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash e2e/journeys.sh "$(git rev-parse HEAD)" "${{ matrix.component }}"
