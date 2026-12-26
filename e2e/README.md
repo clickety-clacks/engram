@@ -1,9 +1,8 @@
 # Engram end-to-end journeys
 
-Every pull request and push to master runs the suite on a fresh Ubuntu 24.04 worker. The Actions log retains the exact checkout revision, commands, assertions, fixture measurements and exit status. Run the same suite in a disposable shared Linux VM from a checkout with:
+Every pull request and push to master runs the suite on a fresh Ubuntu 24.04 worker. The Actions log retains the exact checkout revision, commands, assertions, fixture measurements and exit status. To run the same suite in a disposable shared Linux VM, make the shared `org-e2e` tool available on `PATH`, or set `ORG_E2E_RUNNER` to its path. An explicit value takes precedence. From a checkout run
 
 ```sh
-export ORG_E2E_RUNNER=/path/to/shared/org-e2e
 ./e2e/run --wait 60
 ```
 

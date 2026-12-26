@@ -2,7 +2,8 @@
 # Prepare this revision for the shared runner, including separate nested entries.
 set -euo pipefail
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
-runner=${ORG_E2E_RUNNER:?Set ORG_E2E_RUNNER to the shared org-e2e tool}
+runner=${ORG_E2E_RUNNER:-$(command -v org-e2e || :)}
+: "${runner:?Set ORG_E2E_RUNNER or add org-e2e to PATH}"
 revision=$(git -C "$root" rev-parse HEAD)
 stage() {
   local project=$1 component=$2
