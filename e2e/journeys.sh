@@ -32,9 +32,10 @@ proof() {
 npm_package() {
   cargo build --locked -p engram --bin engram
   package=$(npm pack --ignore-scripts --silent --pack-destination "$scratch")
-  tar -xzf "$scratch/$package" -C "$scratch"
-  node "$scratch/package/npm/scripts/install.js" --dry-run
-  cp "$CARGO_TARGET_DIR/debug/engram" "$scratch/package/npm/bin/engram"
+  npm install --prefix "$scratch/consumer" --offline --ignore-scripts --no-audit --no-fund "$scratch/$package"
+  local installed="$scratch/consumer/node_modules/@clickety-clacks/engram"
+  node "$installed/npm/scripts/install.js" --dry-run
+  cp "$CARGO_TARGET_DIR/debug/engram" "$installed/npm/bin/engram"
   python3 e2e/storage.py "$scratch"
 }
 

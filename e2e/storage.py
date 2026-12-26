@@ -11,10 +11,10 @@ import time
 
 scratch = Path(sys.argv[1])
 home = scratch / "home"
+# Engram discovers workspace configuration inside the user's home.
 repo = home / "fixture"
 repo.mkdir(parents=True)
-launcher = scratch / "package/npm/bin/engram.js"
-command = ["node", str(launcher)]
+command = [str(scratch / "consumer/node_modules/.bin/engram")]
 environment = dict(os.environ, HOME=str(home))
 
 
@@ -66,6 +66,7 @@ with sqlite3.connect(index) as lock:
             lock.rollback()
         output, _ = writer.communicate(timeout=60)
         assert writer.returncode == 0, output
+        assert json.loads(output)["imported_tapes"] == 1, output
     wal_bytes = size(Path(str(index) + "-wal"))
 assert run("grep", "willowneedle", "--count")["total"] == 1
 assert tape.read_bytes() == compressed

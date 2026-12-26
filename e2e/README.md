@@ -14,7 +14,7 @@ The submitter initializes a fresh scaffold for each invocation and archives the 
 | Subproject | Entry and observable behavior |
 | --- | --- |
 | Rust library and CLI, including adapters, tape storage, SQLite, local and peer access | Cargo integration targets in `journeys.sh` exercise edit lineage, immutable tapes, deterministic index rebuild, six adapter families, OpenClaw existing-store repairs, and search across selected or unavailable command peers. |
-| npm package | Pack and unpack the actual distribution, exercise its installer asset selection, stage the exact candidate binary, then use the packaged launcher for initialization, ingestion and search in a temporary home. |
+| npm package | Pack and install the tarball offline in a temporary npm project, exercise its installer asset selection, stage the exact candidate binary, then use the npm-installed command for initialization, ingestion and search in a temporary home. |
 | T1772 proof tools | Start both proof CLIs with `--help` and run their `proof_contract` target against synthetic evidence. The full historical Darwin proof requires its own frozen inputs and authorization. |
 
 The npm journey verifies a zstd tape against the SHA-256 of its decoded content, holds a SQLite writer transaction across a concurrent ingest and query, and checks the appended message and the original tape after commit. The log records fixture byte counts, ingest and query wall time and peak child RSS on Linux. The numbers describe this fixture on this worker. Release installation and publication use their existing workflows.
