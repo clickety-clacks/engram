@@ -9,4 +9,6 @@ if [[ -f "$HOME/.config/tightbeam-test/env.sh" ]]; then
   source "$HOME/.config/tightbeam-test/env.sh"
 fi
 export PATH="$HOME/.cargo/bin:$PATH"
-exec bash e2e/journeys.sh "$(cat "$ORG_E2E_INPUTS/revision")"
+mkdir -p "$ORG_E2E_WORK/tmp"
+export TMPDIR="$ORG_E2E_WORK/tmp"
+exec bash e2e/journeys.sh "$(cat "$ORG_E2E_INPUTS/revision")" "$(cat "$ORG_E2E_INPUTS/component")"

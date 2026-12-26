@@ -4,3 +4,7 @@
 /.engram/index.sqlite
 
 scratch/
+
+/org-e2e/
+/npm/org-e2e/
+/tools/t1772/org-e2e/

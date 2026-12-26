@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Prepare this revision for the shared runner, including separate nested entries.
+set -euo pipefail
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+runner=${ORG_E2E_RUNNER:?Set ORG_E2E_RUNNER to the shared org-e2e tool}
+revision=$(git -C "$root" rev-parse HEAD)
+stage() {
+  local project=$1 component=$2
+  python3 "$runner" init "$project"
+  local folder=$project/org-e2e
+  git -C "$root" archive --format=tar.gz "$revision" -- Cargo.toml Cargo.lock src tools/t1772 \
+    tests examples npm package.json README.md LICENSE e2e > "$folder/inputs/source.tgz"
+  printf '%s\n' "$revision" > "$folder/inputs/revision"
+  printf '%s\n' "$component" > "$folder/inputs/component"
+  git -C "$root" show "$revision:e2e/guest.sh" > "$folder/journey.sh"
+}
+if [[ $# == 1 ]]; then
+  stage "$1" all
+else
+  stage "$root" cli
+  stage "$root/npm" npm
+  stage "$root/tools/t1772" proof
+fi

@@ -7,6 +7,8 @@ export ORG_E2E_RUNNER=/path/to/shared/org-e2e
 ./e2e/run --wait 60
 ```
 
+For a per-subproject allocation, run `./e2e/setup` after checkout or after changing revisions. This creates ignored, local scaffolds in the repository root (CLI), `npm` and `tools/t1772`. From the desired subproject run `sh org-e2e/run linux --wait 60` with the same runner environment. Each entry stages its component selection and commit from Git.
+
 The submitter initializes a fresh scaffold for each invocation and archives the committed revision. The shared runner reserves two CPUs and 4608 MiB including VM overhead, stages the inputs and retains the guest log after teardown. The guest needs Cargo with Rust 2024 support, a C toolchain, Node and npm, Python 3 with SQLite, zstd and access to locked Cargo dependencies.
 
 | Subproject | Entry and observable behavior |
