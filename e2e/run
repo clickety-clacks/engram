@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Submit the committed source tree to a fresh shared Linux allocation.
+set -euo pipefail
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+runner=${ORG_E2E_RUNNER:?Set ORG_E2E_RUNNER to the shared org-e2e tool}
+python3 "$runner" init "$stage"
+revision=$(git -C "$root" rev-parse HEAD)
+git -C "$root" archive --format=tar.gz "$revision" > "$stage/org-e2e/inputs/source.tgz"
+git -C "$root" show "$revision:e2e/guest.sh" > "$stage/org-e2e/journey.sh"
+echo "$revision" > "$stage/org-e2e/inputs/revision"
+ORG_E2E_RUNNER="$runner" sh "$stage/org-e2e/run" linux "$@"
