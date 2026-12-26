@@ -10,10 +10,9 @@ import sys
 import time
 
 scratch = Path(sys.argv[1])
-repo = scratch / "fixture"
-repo.mkdir()
 home = scratch / "home"
-home.mkdir()
+repo = home / "fixture"
+repo.mkdir(parents=True)
 launcher = scratch / "package/npm/bin/engram.js"
 command = ["node", str(launcher)]
 environment = dict(os.environ, HOME=str(home))
