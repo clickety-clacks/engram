@@ -22,7 +22,7 @@ const CATEGORIES: [&str; 8] = [
     "legacy_tombstone_journey",
 ];
 pub const SUPPLEMENT_ROOT: &str =
-    "/Users/mike/shared-workspace/engram/proofs/t1772/oracle-inputs-r29";
+    "/Users/alex/shared-workspace/engram/proofs/t1772/oracle-inputs-r29";
 pub fn verify_inputs(root: &Path) -> ProofResult<Value> {
     let mut rows = Vec::new();
     for (name, expected) in [

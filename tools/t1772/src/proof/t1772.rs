@@ -9,9 +9,9 @@ use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 
 pub const CANDIDATE_BASE: &str = "9f8afc65d0b365444446a473c04389adf80bd4b3";
-pub const INPUT_ROOT: &str = "/Users/mike/shared-workspace/engram/proofs/t1772/inputs";
+pub const INPUT_ROOT: &str = "/Users/alex/shared-workspace/engram/proofs/t1772/inputs";
 pub const PROOF_ROOT: &str =
-    "/Users/mike/shared-workspace/engram/proofs/t1772/final-staging-asg-b260c05f-r27";
+    "/Users/alex/shared-workspace/engram/proofs/t1772/final-staging-r27";
 pub const MANIFEST_NAME: &str = "t1772-inputs-r27-9f8afc65d0b365444446a473c04389adf80bd4b3.sha256";
 pub const MANIFEST_SHA256: &str =
     "0d279da30da8b118ae1b4433c86c78736ddda8d2ae6f2d8c00ecfcb1b47fd89a";

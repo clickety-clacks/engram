@@ -28,7 +28,7 @@ pub fn direct_projection(touches: &[engram::index::lineage::EvidenceFragmentRef]
 pub const BASELINE_BINARY_SHA256: &str =
     "13088f949fa7920615ff8873c1040d4b7ec9180976a7121a63e0de726e47571d";
 pub const BASELINE_BINARY_PATH: &str =
-    "/Users/mike/src/worktrees/engram-t1772-index-repair/scratch/t1772/engram-baseline-7282151";
+    "/Users/alex/src/worktrees/engram-t1772-index-repair/scratch/t1772/engram-baseline-7282151";
 pub const BASELINE_EXECUTABLE_CUSTODY_SHA256: &str =
     "4178f5a1d9d3cfdda476708a3548985bdf850aefcb053715dcb04963784aa329";
 pub const TELEMETRY_AMENDMENT_SHA256: &str =
@@ -105,7 +105,7 @@ pub fn run(inputs: &Inputs<'_>, root: &Path) -> ProofResult<()> {
         "source_revision":source_revision,
         "baseline_binary_sha256":BASELINE_BINARY_SHA256,
         "baseline_binary_path":BASELINE_BINARY_PATH,
-        "baseline_executable_custody":{"artifact":"art_ebfcc161","sha256":BASELINE_EXECUTABLE_CUSTODY_SHA256},
+        "baseline_executable_custody":{"sha256":BASELINE_EXECUTABLE_CUSTODY_SHA256},
         "preparation_order":"hot baseline pre/post full custody once per series; fresh cold baseline APFS clone and metadata immediately before its assigned CLI, metadata after it; candidate pre/post full custody each complete CLI/direct-probe slot",
         "baseline_policy":"hot series retains full pre/post hashes and logical check; cold copies use recorded APFS clone-derived identity and post metadata/source contract only; only query_results may change",
         "candidate_policy":"database and its directory read-only; exact hash and directory custody after every slot",

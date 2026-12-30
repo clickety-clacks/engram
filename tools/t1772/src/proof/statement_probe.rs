@@ -9,7 +9,7 @@ const CANDIDATE_EXACT: &str = "SELECT evidence_id, anchor, tape_id, event_offset
 const CANDIDATE_FEATURE: &str = "SELECT w.evidence_id, w.anchor, w.tape_id, w.event_offset, w.kind, w.file_path, w.timestamp FROM evidence_features f JOIN evidence_windows w ON w.evidence_id = f.evidence_id WHERE f.feature_hash = ?1";
 
 /// Same slot/database/binding as the completed CLI, before its post-slot custody.
-/// Only att_8c6cb697 direct-touch counters and section 9.4 rows/postings are observed.
+/// Only direct-touch counters and section 9.4 rows/postings are observed.
 pub fn run(db: &Path, binding: &Value, output: &Path) -> ProofResult<Value> {
     if binding["variant"] != "candidate" {
         return Err("direct-touch probe requires candidate variant".into());
