@@ -9,17 +9,17 @@ The frozen performance manifest pins baseline binary SHA-256
 output. PDO has approved separate in-process SQL probes, explicitly excluded
 from product wall timing; the frozen baseline binary remains unchanged.
 The exact frozen baseline executable path/hash is now bound by receipt
-art_ebfcc161, SHA-256 `4178f5a1d9d3cfdda476708a3548985bdf850aefcb053715dcb04963784aa329`.
+SHA-256 `4178f5a1d9d3cfdda476708a3548985bdf850aefcb053715dcb04963784aa329`.
 The original snapshot is unavailable in inspected custody. Accepted reconstruction
-amendment art_1ee9a1bc / att_6310f382, SHA-256
+amendment with SHA-256
 `8c7223747f618b9253b6dd956309a2e49caf2f2ec6ba0169ca17dda4a362a63b`, permits a
 separately labeled reconstructed comparator as an alternative identity. Actual
 comparator custody and target invocation are still absent; the amendment does not
-authorize reconstruction or execution. Accepted PO amendment art_a24618f6, SHA-256
+authorize reconstruction or execution. An accepted product amendment with SHA-256
 `3ce0623b7ebb575962be92bf1f9f3e94b2195682a4c8f8f5e96e88d24e95c85e`, now permits
 the unchanged baseline to write `query_results` only in disposable staging
 copies. Immutable masters and candidate read-only behavior remain protected.
-Telemetry amendment art_73471b68, SHA-256
+The telemetry amendment with SHA-256
 `376d581e12743643c5e5e4923355a530964e485d16437bd47298fb8ee23e9035`, applies with
 that predecessor. Actual baseline CLI counters are explicitly unavailable /
 non-comparable; separate baseline probes remain diagnostic. Candidate per-statement
@@ -49,7 +49,7 @@ queries, query plan, database bytes, and a 60-second/100-transaction concurrency
 gate; and freezes its outputs. The controller then repeats the complete input
 custody check, records any independently changing live index/WAL/SHM/cursor
 state, freezes the full output manifest, and emits a local review-eligibility
-record. Neither executable calls Tightbeam, publishes readiness, wakes Eezo,
+record. Neither executable calls Tightbeam, publishes readiness, wakes host-b,
 installs Engram, or targets the live index, tapes, WAL/SHM, cursor, or raw source
 for write.
 
@@ -75,7 +75,7 @@ manifest and are included by the existing staging sampler. APFS shared blocks
 are not deduplicated by that sampler's named-file allocated-byte sum.
 
 The API basis is Apple's [clonefile(2) manual](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/clonefile.2);
-the pinned libc 0.2.182 Darwin declarations were inspected. Gibson's Linux build
+the pinned libc 0.2.182 Darwin declarations were inspected. host-a's Linux build
 does not compile or execute the Darwin-only syscall branch; target validation
 remains required on an authorized host.
 
@@ -99,41 +99,41 @@ targets. It prints complete SHA-256 values plus compiler, Cargo, source, and
 source-delta provenance. The frozen review package retains that output; prefixes
 are invalid.
 
-## Exact Eezo invocation shape
+## Darwin invocation example
 
 The review package replaces every `FULL_*_SHA256` token with the corresponding
 64-hex build or retained input identity and replaces `SOURCE_REVISION` with the
-reviewed 40-hex commit. No path or other argument is variable:
+reviewed 40-hex commit. The example uses neutral paths. The historical proof used separately approved, fixed paths.
 
 ```sh
-/Users/mike/.tightbeam/work/d009fb9f2357/engram-t1772-p0/target/release/t1772_p0_controller \
-  --source-root /Users/mike/.tightbeam/work/d009fb9f2357/engram-t1772-p0 \
+/Users/alex/work/engram-t1772-p0/target/release/t1772_p0_controller \
+  --source-root /Users/alex/work/engram-t1772-p0 \
   --source-revision SOURCE_REVISION \
-  --input-root /Users/mike/shared-workspace/engram/proofs/t1772/inputs \
-  --proof-root /Users/mike/shared-workspace/engram/proofs/t1772/final-staging-asg-b260c05f-r27 \
-  --tape-root /Users/mike/.engram/tapes \
-  --live-index /Users/mike/.engram/index.sqlite \
-  --cursor-root /Users/mike/.engram/cursors \
-  --manifest /Users/mike/shared-workspace/engram/proofs/t1772/inputs/t1772-inputs-r27-9f8afc65d0b365444446a473c04389adf80bd4b3.sha256 \
-  --runner /Users/mike/.tightbeam/work/d009fb9f2357/engram-t1772-p0/target/release/t1772_p0_runner \
+  --input-root /Users/alex/shared-workspace/engram/proofs/t1772/inputs \
+  --proof-root /Users/alex/shared-workspace/engram/proofs/t1772/final-staging-r27 \
+  --tape-root /Users/alex/.engram/tapes \
+  --live-index /Users/alex/.engram/index.sqlite \
+  --cursor-root /Users/alex/.engram/cursors \
+  --manifest /Users/alex/shared-workspace/engram/proofs/t1772/inputs/t1772-inputs-r27-9f8afc65d0b365444446a473c04389adf80bd4b3.sha256 \
+  --runner /Users/alex/work/engram-t1772-p0/target/release/t1772_p0_runner \
   --runner-sha256 FULL_RUNNER_SHA256 \
   --controller-sha256 FULL_CONTROLLER_SHA256 \
-  --candidate-binary /Users/mike/.tightbeam/work/d009fb9f2357/engram-t1772-p0/target/release/engram \
+  --candidate-binary /Users/alex/work/engram-t1772-p0/target/release/engram \
   --candidate-binary-sha256 FULL_CANDIDATE_SHA256 \
-  --baseline-binary /Users/mike/src/worktrees/engram-t1772-index-repair/scratch/t1772/engram-baseline-7282151 \
-  --baseline-database /Users/mike/shared-workspace/engram/proofs/t1772/reconstructed-comparator-asg-931d2f4b-r1/master/index.sqlite \
+  --baseline-binary /Users/alex/src/worktrees/engram-t1772-index-repair/scratch/t1772/engram-baseline-7282151 \
+  --baseline-database /Users/alex/shared-workspace/engram/proofs/t1772/reconstructed-comparator-r1/master/index.sqlite \
   --baseline-database-sha256 FULL_COMPARATOR_SHA256 \
-  --comparator-receipt /Users/mike/shared-workspace/engram/proofs/t1772/reconstructed-comparator-asg-931d2f4b-r1/receipt.json \
+  --comparator-receipt /Users/alex/shared-workspace/engram/proofs/t1772/reconstructed-comparator-r1/receipt.json \
   --comparator-receipt-sha256 FULL_COMPARATOR_RECEIPT_SHA256
 ```
 
-The baseline executable path above is the only verified pinned binary, with
+The historical proof pinned a baseline binary with
 5,120,032 bytes and SHA-256
 `13088f949fa7920615ff8873c1040d4b7ec9180976a7121a63e0de726e47571d`.
 Controller preflight (before proof-root creation) and measurement entry reject
 any other path; full hash verification remains mandatory. Protocol evidence binds
 the exact path, hash and receipt identity. This is receipt consumption, not a new
-Eezo check or execution.
+host-b check or execution.
 
 The comparator paths are prospective staging locations, not observed artifacts.
 The command remains unbound until actual target executable hashes, comparator
@@ -204,7 +204,7 @@ thirty measured fresh-process iterations per binary/query. Order alternates by
 query and iteration. Each hot query series has its own baseline working copy,
 shared through that series' three warmups and thirty measured processes. Cold
 slots receive fresh initially identical copies of their identified master. Accepted
-cold-baseline amendment art_76f62142 / att_2fd6729a, SHA-256
+cold-baseline amendment with SHA-256
 `afeac1430bdbbade5c46e27eff440972d61176fc920cd38ad84b5a5570d4cf9e`, changes only
 cold baseline evidence. It is composed with the three prior amendments.
 
@@ -295,7 +295,7 @@ product/probe identities. It retains raw per-statement SQL, SORT, AUTOINDEX,
 rows delivered and posting rows, with complete coverage/zero-counter validation.
 Feature-posting rows are counted once; the duplicate seed lookup, lineage BFS,
 baseline diagnostics, VM/fullscan counters and probe-only full-file hash are gone.
-These removals follow the required direct-touch scope of art_73471b68 and the
+These removals follow the required direct-touch scope of the telemetry amendment and the
 named §9.4 rows/postings evidence. No retained gate uses the removed lineage
 traversal. Candidate rows/postings have p50/p95/p99 summaries. Baseline probe
 metrics/hashes are unavailable/null, including summaries; they are never empty
@@ -349,8 +349,7 @@ files or allocations entirely between samples. The telemetry amendment permits
 only a qualified zero-observed claim; even zero probe counters do not close those
 blind spots. Collector errors remain missing evidence and fail the gate.
 
-Apply Mike's rule: “from now on if a test of a gate tests something that ISN’T
-business logic, you MUST delete the test or the gate. That is the rule.” Remove
+Remove
 nonbusiness tests and gates from product acceptance; each retained product gate
 must name the specified behavior it proves. For this T1772 work, those outcomes
 are index cardinality and oracle agreement; preserved source provenance and
@@ -364,13 +363,13 @@ acceptance: explicit host/route authority and independent review;
 controller-required Darwin `csops(CS_OPS_STATUS)` and APFS-clone behavior;
 frozen source/corpus/input/candidate identity; isolation from production stores
 and services with no conflicting workload; adequate capacity and bounded
-resources; and effective stop and one-use controls. The exact Eezo invocation
-below remains this run's admitted profile and the frozen brief's named-route
+resources; and effective stop and one-use controls. The historical Darwin invocation
+remains this run's admitted profile and the frozen brief's named-route
 limits remain in force; this wording admits no alternate host. A future route
 change requires owner resolution of those limits and fresh source, build,
 input, proof-path, and custody bindings. This text grants no host access, source
 placement, execution, or live-system authority; the `d84e701` formal-review
-hold remains separate and unchanged. A Gibson compilation proves type/link
+hold remains separate and unchanged. A host-a compilation proves type/link
 consistency, not performance, concurrency correctness, macOS behavior, or proof
 completion.
 
@@ -382,8 +381,8 @@ The runtime writes `runner/test-definitions.json` with the larger P0 checks and
 records every observed result in hash-bound canonical evidence. Repository gates
 remain `cargo test --all-targets` and the release build. Formatting is not a
 business-logic or T1772 specification test; the task-specific authority now
-permits focused Gibson checks in isolation.
-The previously accepted full Racter suite is not repeated for host parity.
+permits focused host-a checks in isolation.
+The previously accepted full host-c suite is not repeated for host parity.
 
 ## Correction after independent b7a1aa5 review
 
@@ -393,7 +392,7 @@ product-case comparisons. The canonical oracle, compatibility and twelve direct
 projections remain distinct mandatory gates; none alone is full §9.3.
 
 R29-1 adds two separately SHA-bound inputs under exact
-`/Users/mike/shared-workspace/engram/proofs/t1772/oracle-inputs-r29`:
+`/Users/alex/shared-workspace/engram/proofs/t1772/oracle-inputs-r29`:
 `global-oracle.json` (eaaf582c89dd8437825ff2fae8829a93c98e3fa42e0eec367d80ac0f956e48ca)
 and `per-tape-oracle.jsonl` (216389baba02cae5e722118b8cdee9cc5dc128cd222a8a44d34f70610374c2a7).
 The controller/runner require `--oracle-root`; the original eleven-file manifest
@@ -463,12 +462,12 @@ unavailable full-§9.3 gate.
 
 ## Section 9.3 fixed expectation supplement
 
-Contract `art_5eec55f4`, SHA
+The contract with SHA
 `29fd50d40d56860b6c3619b53ba342c7afc6b06d0b0b3b005420d4efbe62db83`,
 requires full ordered product results from independently declared inputs. The
 new `journeys` proof module supplies one explicit manifest consumer; it does
 not change product query, adapter or index semantics. The controller binds
-`--journey-root /Users/mike/shared-workspace/engram/proofs/t1772/journey-inputs-r29`
+`--journey-root /Users/alex/shared-workspace/engram/proofs/t1772/journey-inputs-r29`
 and `--journey-manifest-sha256 HASH`, verifies every ledger file, and includes
 that root in pre/post immutable custody. A missing manifest, required case,
 expected file, unexpected CLI failure/output/mutation or unequal field fails.

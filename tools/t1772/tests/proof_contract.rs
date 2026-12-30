@@ -164,11 +164,11 @@ fn reviewed_r29_bindings_are_compile_time_constants() {
     assert_eq!(CANDIDATE_BASE, "9f8afc65d0b365444446a473c04389adf80bd4b3");
     assert_eq!(
         INPUT_ROOT,
-        "/Users/mike/shared-workspace/engram/proofs/t1772/inputs"
+        "/Users/alex/shared-workspace/engram/proofs/t1772/inputs"
     );
     assert_eq!(
         PROOF_ROOT,
-        "/Users/mike/shared-workspace/engram/proofs/t1772/final-staging-asg-b260c05f-r27"
+        "/Users/alex/shared-workspace/engram/proofs/t1772/final-staging-r27"
     );
     assert_eq!(
         MANIFEST_SHA256,

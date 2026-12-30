@@ -14,7 +14,7 @@ use std::{
     process::{Command, Stdio},
 };
 
-pub const ROOT: &str = "/Users/mike/shared-workspace/engram/proofs/t1772/journey-inputs-r29";
+pub const ROOT: &str = "/Users/alex/shared-workspace/engram/proofs/t1772/journey-inputs-r29";
 pub const CONTRACT: &str = "29fd50d40d56860b6c3619b53ba342c7afc6b06d0b0b3b005420d4efbe62db83";
 fn string<'a>(v: &'a Value, k: &str) -> ProofResult<&'a str> {
     v[k].as_str()

@@ -14,8 +14,8 @@ use engram::tape::adapters::{
 use engram::tape::event::TapeEventData;
 use engram::tape::parse_jsonl_events;
 
-fn home_dir() -> PathBuf {
-    PathBuf::from(env::var("HOME").expect("HOME should be set"))
+fn live_sample_path(variable: &str) -> PathBuf {
+    PathBuf::from(env::var_os(variable).unwrap_or_else(|| panic!("set {variable} to a sample file")))
 }
 
 fn collect_winnow_anchors(events: &[engram::tape::TapeEventAt]) -> BTreeSet<String> {
@@ -158,37 +158,29 @@ where
 }
 
 #[test]
-#[ignore = "requires eezo live Claude Code sample"]
+#[ignore = "set ENGRAM_CLAUDE_LIVE_SAMPLE to a local sample file"]
 fn claude_live_sample_yields_winnow_evidence_rows() {
-    let path = home_dir().join(
-        ".claude/projects/-Users-mike-src-clawdbot/780ea36e-5dcc-459a-b768-d2f12f9381ce.jsonl",
-    );
+    let path = live_sample_path("ENGRAM_CLAUDE_LIVE_SAMPLE");
     assert_live_sample_has_winnow_evidence("claude-live", &path, claude_jsonl_to_tape_jsonl);
 }
 
 #[test]
-#[ignore = "requires eezo live Codex sample"]
+#[ignore = "set ENGRAM_CODEX_LIVE_SAMPLE to a local sample file"]
 fn codex_live_sample_yields_winnow_evidence_rows() {
-    let path = home_dir().join(
-        ".codex/sessions/2025/11/03/rollout-2025-11-03T12-59-25-019a4b84-7c94-7783-a08b-fb4674e68b65.jsonl",
-    );
+    let path = live_sample_path("ENGRAM_CODEX_LIVE_SAMPLE");
     assert_live_sample_has_winnow_evidence("codex-live", &path, codex_jsonl_to_tape_jsonl);
 }
 
 #[test]
-#[ignore = "requires eezo live OpenClaw sample"]
+#[ignore = "set ENGRAM_OPENCLAW_LIVE_SAMPLE to a local sample file"]
 fn openclaw_live_sample_yields_winnow_evidence_rows() {
-    let path = home_dir().join(
-        "shared-workspace/shared/openclaw-sessions/218e302f-86a9-434c-a16c-3bed54fd7a81.jsonl",
-    );
+    let path = live_sample_path("ENGRAM_OPENCLAW_LIVE_SAMPLE");
     assert_live_sample_has_winnow_evidence("openclaw-live", &path, openclaw_jsonl_to_tape_jsonl);
 }
 
 #[test]
-#[ignore = "requires eezo live Gemini sample"]
+#[ignore = "set ENGRAM_GEMINI_LIVE_SAMPLE to a local sample file"]
 fn gemini_live_sample_parses_without_crash() {
-    let path = home_dir().join(
-        ".gemini/tmp/8958be08858fa3e266aa67bcb40164f9dea01c5a74b39dde59cb3fbb5a48b650/chats/session-2026-03-10T01-32-029b7052.json",
-    );
+    let path = live_sample_path("ENGRAM_GEMINI_LIVE_SAMPLE");
     assert_live_sample_parses_without_crash("gemini-live", &path, gemini_json_to_tape_jsonl);
 }

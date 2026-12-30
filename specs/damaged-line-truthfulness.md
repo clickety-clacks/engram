@@ -1,7 +1,6 @@
 # Engram: read past damaged transcript lines and report the gap
 
-Status: amended after review (art_4d939fcd, N1 to N5); for delta review
-Work item: wi_4bec0282-ec7c-4136-8c9d-7cf047ed154b
+Status: amended after review (N1 to N5); for delta review
 Written against: release line v0.2.12 (tag v0.2.12, commit cd04aef)
 Extends: `specs/incremental-ingest.md` (Partial Record Handling, Error Model)
 
@@ -40,7 +39,7 @@ the stop returns a bare `no_results` from both local and peer grep, with no
 coverage block and no failure, so the peer answer shows no gap. 2,313,855,680
 bytes and 23,759 messages are unsearchable. One
 file is a live conversation, still being written, stuck since a damaged line
-from Oct 11. (Evidence: art_20d82a7e, art_8f3b017f.)
+from Oct 11.
 
 Cause in v0.2.12: `complete_jsonl_prefix_len` in `src/ingest/mod.rs` ends the
 "complete prefix" at the first newline-terminated line that does not parse as
@@ -339,7 +338,7 @@ repository's existing peer test route.
 
 Real-file check (operator evidence, kept out of the repository): on copies of
 the 10 real files, the fixed build's ingest gives each file a gap entry. Each
-cursor ends at its pending tail. The after-stop phrase chosen in art_20d82a7e is
+cursor ends at its pending tail. The agreed after-stop phrase is
 found for every file. A federated grep from another home reports `partial`
 naming all 10 paths.
 

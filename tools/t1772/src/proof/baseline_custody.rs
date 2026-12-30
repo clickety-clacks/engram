@@ -9,9 +9,9 @@ pub const RECONSTRUCTION_AMENDMENT_SHA256: &str =
     "8c7223747f618b9253b6dd956309a2e49caf2f2ec6ba0169ca17dda4a362a63b";
 pub const BASELINE_SOURCE: &str = "72821518037a9d896f0b4d784fee146800902e78";
 pub const COMPARATOR_ROOT: &str =
-    "/Users/mike/shared-workspace/engram/proofs/t1772/reconstructed-comparator-asg-931d2f4b-r1";
-pub const COMPARATOR_DATABASE: &str = "/Users/mike/shared-workspace/engram/proofs/t1772/reconstructed-comparator-asg-931d2f4b-r1/master/index.sqlite";
-pub const COMPARATOR_RECEIPT: &str = "/Users/mike/shared-workspace/engram/proofs/t1772/reconstructed-comparator-asg-931d2f4b-r1/receipt.json";
+    "/Users/alex/shared-workspace/engram/proofs/t1772/reconstructed-comparator-r1";
+pub const COMPARATOR_DATABASE: &str = "/Users/alex/shared-workspace/engram/proofs/t1772/reconstructed-comparator-r1/master/index.sqlite";
+pub const COMPARATOR_RECEIPT: &str = "/Users/alex/shared-workspace/engram/proofs/t1772/reconstructed-comparator-r1/receipt.json";
 pub const COMPARISON_LABEL: &str = "reconstructed pinned-baseline versus candidate";
 pub const COLD_AMENDMENT_SHA256: &str =
     "afeac1430bdbbade5c46e27eff440972d61176fc920cd38ad84b5a5570d4cf9e";
