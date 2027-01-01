@@ -43,7 +43,11 @@ npm_package() {
 # release binary, pack npm once, write the formula, then run Check A on those
 # exact bytes. It must pass clean and block on injected shipped-text findings.
 release_check_a() {
-  cargo build --locked --release -p engram --bin engram
+  # Build as release.yml does. Its target directory sits inside the workspace,
+  # so this journey's separate target directory gets the same remap.
+  local workspace=${GITHUB_WORKSPACE:-$PWD}
+  RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$workspace=. --remap-path-prefix=$CARGO_TARGET_DIR=./target" \
+    cargo build --locked --release -p engram --bin engram
   local version payload linux
   version=$(node -p 'require("./package.json").version')
   payload="$scratch/release"
