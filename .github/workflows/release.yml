@@ -72,7 +72,10 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Build
-        run: cargo build --release --target ${{ matrix.target }}
+        shell: bash
+        run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$GITHUB_WORKSPACE=."
+          cargo build --release --target ${{ matrix.target }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -80,39 +83,68 @@ jobs:
           name: ${{ matrix.asset }}
           path: target/${{ matrix.target }}/release/${{ matrix.binary }}
 
-  release:
+  check-a:
     if: github.event_name == 'push'
     needs: [validate, build]
     runs-on: ubuntu-latest
+    # GitHub requires contents:write to generate notes before Check A.
     permissions:
       contents: write
-    outputs:
-      mac_sha: ${{ steps.sha.outputs.mac_sha }}
-      linux_sha: ${{ steps.sha.outputs.linux_sha }}
-
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
-
-      - name: Rename artifacts to platform-specific names
+      - name: Prepare exact publication payload
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p release
           cp artifacts/engram-aarch64-apple-darwin/engram release/engram-aarch64-apple-darwin
           cp artifacts/engram-x86_64-unknown-linux-gnu/engram release/engram-x86_64-unknown-linux-gnu
           cp artifacts/engram-x86_64-pc-windows-msvc.exe/engram.exe release/engram-x86_64-pc-windows-msvc.exe
+          npm run test:npm-package
+          npm pack --pack-destination release
+          MAC_SHA=$(sha256sum release/engram-aarch64-apple-darwin | awk '{print $1}') \
+          LINUX_SHA=$(sha256sum release/engram-x86_64-unknown-linux-gnu | awk '{print $1}') \
+          OUT=release/engram.rb node .github/scripts/write-homebrew-formula.mjs
+          gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" \
+            --jq .body > release/release-notes.md
+      - name: Check A on exact publication payload
+        run: node scripts/check-a.mjs release "${{ needs.validate.outputs.version }}" > check-a.json
+      - name: Retain Check A receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-a-receipt
+          path: check-a.json
+      - name: Upload checked publication payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: checked-publication
+          path: release/*
 
-      - name: Compute Homebrew checksums
-        id: sha
-        run: |
-          set -euo pipefail
-          echo "mac_sha=$(sha256sum release/engram-aarch64-apple-darwin | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-          echo "linux_sha=$(sha256sum release/engram-x86_64-unknown-linux-gnu | awk '{print $1}')" >> "$GITHUB_OUTPUT"
-
+  release:
+    if: github.event_name == 'push'
+    needs: [validate, build, check-a]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-publication
+          path: release
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: release/release-notes.md
           files: |
             release/engram-aarch64-apple-darwin
             release/engram-x86_64-unknown-linux-gnu
@@ -120,7 +152,7 @@ jobs:
 
   npm:
     if: github.event_name == 'push'
-    needs: [validate, release]
+    needs: [validate, release, check-a]
     runs-on: ubuntu-latest
     # Publishes by npm trusted publishing (OIDC) only; no token is passed.
     permissions:
@@ -136,15 +168,16 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      - name: Validate npm package
-        run: npm run test:npm-package
-
-      - name: Publish npm package
-        run: npm publish --access public
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-publication
+          path: release
+      - name: Publish checked npm tarball
+        run: npm publish release/*.tgz --access public
 
   homebrew:
     if: github.event_name == 'push'
-    needs: [validate, release]
+    needs: [validate, release, check-a]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -155,13 +188,10 @@ jobs:
         with:
           node-version: 24
 
-      - name: Generate formula
-        env:
-          VERSION: ${{ needs.validate.outputs.version }}
-          MAC_SHA: ${{ needs.release.outputs.mac_sha }}
-          LINUX_SHA: ${{ needs.release.outputs.linux_sha }}
-          OUT: /tmp/engram.rb
-        run: node .github/scripts/write-homebrew-formula.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-publication
+          path: release
 
       - name: Checkout Homebrew tap
         uses: actions/checkout@v4
@@ -175,7 +205,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p Formula
-          cp /tmp/engram.rb Formula/engram.rb
+          cp ../release/engram.rb Formula/engram.rb
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula/engram.rb
