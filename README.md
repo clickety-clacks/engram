@@ -73,7 +73,7 @@ an existing v4 store in place. Edit results include `task_context_coverage`:
 store has the relation but that tape has no coverage marker, and
 `store_rebuild_required` means the store predates the relation. To cover old
 history, build and validate a separate staging index from the retained source
-transcripts using the [index lifecycle](docs/index-lifecycle.md); if a raw
+transcripts using the [index lifecycle](https://github.com/clickety-clacks/engram/blob/master/docs/index-lifecycle.md); if a raw
 transcript is unavailable, its missing history cannot be reconstructed from the
 existing index alone. With `--peers`, local ancestry is still included, while a
 remote edit is labeled `peer_task_context_unavailable` because the current peer
@@ -205,7 +205,7 @@ Here is a two-sided handoff. An agent on `laptop-a` sends a task to an agent on 
 <engram-src id="8dfcc36a-75a0-4d18-9e50-8da567e0a44d"/>
 ```
 
-The delivered prompt and receiving transcript on `build-host` carry the same marker. The receiving agent edits `src/auth.rs` on `build-host`. After the edit is available in the querying checkout and each machine has run `engram ingest`, query the edited span from `laptop-a`:
+The delivered prompt and receiving transcript on `build-host` carry the same marker. The receiving agent edits the example file on `build-host`. After the edit is available in the querying checkout and each machine has run `engram ingest`, query the edited span from `laptop-a`:
 
 ```bash
 engram explain src/auth.rs:40-55 --peers build-host
