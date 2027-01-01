@@ -36,3 +36,9 @@ Run `node scripts/check-a.mjs DIRECTORY VERSION` and retain its JSON receipt.
 Local tests may use the Linux binary in the other platform slots to exercise
 inventory and checksum handling; only the release matrix produces real native
 assets for all three platforms. Do not publish a local test payload.
+
+The obsolete `.github/workflows/publish-npm-v0.2.10.yml` manual workflow is
+retired by deleting it. Version 0.2.10 never reached npm and is superseded by
+0.2.11 and later. Publishing it under npm's default `latest` tag would move
+customers back to an older version. Reverting the retirement commit restores
+the workflow. The existing tag release workflow is the publication path.

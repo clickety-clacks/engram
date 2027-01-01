@@ -46,12 +46,13 @@ They are not present in the release binary scan or packed npm text.
 On 2027-01-01, `npm view @clickety-clacks/engram@0.2.10` and the public
 [version endpoint](https://registry.npmjs.org/@clickety-clacks%2fengram/0.2.10)
 returned 404. The public version list was 0.2.1, 0.2.2, 0.2.11, 0.2.12,
-0.2.13, 0.2.14 and 0.2.15. Therefore the old workflow can still publish new
-0.2.10 bytes if credentials permit. It now packs once, downloads the three
-existing [v0.2.10 assets](https://github.com/clickety-clacks/engram/releases/tag/v0.2.10)
-read-only, checks the fixed historical tarball against those assets, and only
-then publishes that same tarball. Its fixed source and token setup remain.
-Historical text findings block publication just as current findings do.
+0.2.13, 0.2.14 and 0.2.15. Version 0.2.10 never reached npm and is
+superseded by 0.2.11 and later. The delivery owner directed retirement of
+`.github/workflows/publish-npm-v0.2.10.yml` by deleting it: publishing 0.2.10
+under npm's default `latest` tag would move customers back to an older version.
+The historical tag is not extended with Check A. Reverting the retirement
+commit restores the workflow. The main release workflow retains Check A on
+the exact GitHub, npm and Homebrew payloads.
 
 ## PR 51 overlap
 
