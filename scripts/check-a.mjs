@@ -57,6 +57,10 @@ function help(commands) {
   helps.set(key, content); schemas.set(key, schema.stdout);
   identifiers(`help:${key}`, content);
   const section = schema.stdout.split('Commands:\n')[1]?.split('\nOptions:')[0] || '';
+  const advertised = content.split(/COMMANDS:\n|Commands:\n/)[1]?.split(/\n(?:Run |Options:|OPTIONS:)/)[0] || '';
+  for (const m of advertised.matchAll(/^  ([a-z][a-z0-9-]*)[ \t]/gm)) {
+    if (!new RegExp(`^  ${m[1]}[ \\t]`, 'm').test(section)) fail(`help:${key}`, m[1], 'Advertised command absent from parser help');
+  }
   for (const m of section.matchAll(/^  ([a-z][a-z0-9-]*)\s/gm)) if (m[1] !== 'help') help([...commands, m[1]]);
   const optionsSection = content.split(/OPTIONS:\n|Options:\n/)[1]?.split(/\n[A-Z]+:/)[0] || '';
   for (const m of optionsSection.matchAll(/(?:^|\s)(--[a-z][a-z0-9-]*)/g)) {
@@ -80,11 +84,18 @@ async function text(file, content, packageRoot) {
     if (!existsSync(dest)) fail(file, m[1], 'Missing package link');
     else if (fragment && !read(dest).toLowerCase().replace(/[^\w\s-]/g, '').includes(fragment.replace(/-/g, ' '))) fail(file, m[1], 'Missing heading');
   }
+  if (file.startsWith('npm/') && file.endsWith('.js')) {
+    const localFile = path.join(packageRoot, file.slice(4));
+    for (const m of content.matchAll(/require\(['"](\.[^'"]+)['"]\)/g)) {
+      if (!existsSync(path.resolve(path.dirname(localFile), m[1]))) fail(file, m[1], 'Missing relative module');
+    }
+  }
   const snippets = [...content.matchAll(/`([^`\n]+)`/g)].map(m => m[1]);
+  if (file.startsWith('help:')) snippets.push(...content.split('\n').map(line => line.trim()));
   for (const block of content.matchAll(/```[^\n]*\n([\s\S]*?)```/g)) snippets.push(...block[1].split('\n'));
   for (const snippet of snippets) {
     const match = snippet.match(/^\s*engram(?:\s+([^\n]+))?$/);
-    if (!match) continue;
+    if (!match || match[1]?.startsWith('<command>')) continue;
     const args = (match[1] || '').split(/\s+/);
     const commands = [];
     while (args.length && helps.has([...commands, args[0]].join(' '))) commands.push(args.shift());
