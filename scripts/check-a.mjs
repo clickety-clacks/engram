@@ -36,11 +36,14 @@ async function url(file, ref) {
   if (error) fail(file, ref, `Unresolved public URL: ${error}`);
   else references.push({file, reference: ref, resolution: 'public web'});
 }
-// Hashes keep the private topology itself out of this public checker.
+// Hashes keep internal names out of plain text for readers; they are not secrecy.
 const privateTokens = new Set(["04361edad36bac0e881a51901ac65f77e7e7e991781c639f0892ff756135654f", "2c8c4f00dee0bb25cb5cda2ef243456e7fa9a11dbb37a24b159d3c35177a0393", "34831eccb70007e3ed06bb8ba0e2c80e661c440d09fb6513c96cd1fdeb5c57cc", "425f582e5c8a6b5a980f2cfe36b5f057b8052c7ba70ff2c9802c8f5ccf2178af", "4dff957471d3d33ba7b406dd6e59179429f81f43928c5dc553214f6df51cba51", "64b4d0f47c93ce23d157e68a58767356283dc9b63c459d45d0e0e39b3a64b9b9", "833dc869548f1c4cf789a9fed733def2aae92697070cb31066b883ea6f91d4aa", "8b3d8d8d557b66d3a2524117171e1ad4cb6affb18b29f5ef2196755736d649ef", "b6ff9914366deb5d4d4a43d7d44c85ec462977d28600694816168ff707ade897", "c6c2307ac025abfed680cb646bc38ca3c3d6e02662a0f2faa143dcff22268a49", "c9bc5884fe86a6255d97633cb65e61d4a73f7eca69206fdfdc692d5bc6c6ec67", "d2f447346a412ee95872a46a3e2fa1348d08af52ff6ab3edd4dc48ed30c8660a", "e5f3fb38acf855bcada5710aad0bb6ef29e18a4a71e646df138d4e0fa88c66c2", "fe05771a3d1c86c1f2849cb099d8f5377f65e461ba999dbacf8337cdd501743e"]);
-function identifiers(file, text) {
+function identifiers(file, text, native = false) {
   for (const m of text.matchAll(/\b(?:wi|asg|art|att|dr|s|w|nb|nbt)_[a-f0-9]{8}(?:-[a-f0-9-]+)?\b/gi)) fail(file, m[0], 'Internal record identifier');
-  for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9_-]*/g)) if (privateTokens.has(hash(m[0].toLowerCase()))) fail(file, m[0], 'Internal identity');
+  // Like strings -n 8, exclude short printable fragments in machine code.
+  // Help and package text remain scanned in full, including short names.
+  const identityText = native ? (text.match(/[\x20-\x7e]{8,}/g) || []).join('\n') : text;
+  for (const m of identityText.matchAll(/[A-Za-z][A-Za-z0-9_-]*/g)) if (privateTokens.has(hash(m[0].toLowerCase()))) fail(file, m[0], 'Internal identity');
   for (const m of text.matchAll(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:ts\.net|internal|local|lan|home\.arpa)\b/gi)) {
     // Bare PascalCase dotted tokens can be concatenated runtime/code text
     // (e.g. None.internal), rather than network references. URL authorities,
@@ -126,8 +129,8 @@ try {
     const bytes = readFileSync(file);
     files.push({file: asset, sha256: hash(bytes)});
     // Both ASCII and UTF-16LE strings (Windows) are covered.
-    identifiers(asset, bytes.toString('latin1'));
-    identifiers(asset, bytes.toString('utf16le'));
+    identifiers(asset, bytes.toString('latin1'), true);
+    identifiers(asset, bytes.toString('utf16le'), true);
   }
   const actual = readdirSync(payload).filter(f => f.startsWith('engram-') && !f.endsWith('.tgz')).sort();
   if (JSON.stringify(actual) !== JSON.stringify([...assets].sort())) fail('release', actual.join(','), 'Release asset set mismatch');

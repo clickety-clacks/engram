@@ -44,10 +44,14 @@ customers back to an older version. Reverting the retirement commit restores
 the workflow. The existing tag release workflow is the publication path.
 
 Failed checks print their unallowlisted findings on stderr as well as writing
-the JSON receipt to stdout. To probe native-string classification against a
-prepared local payload, run `node scripts/probe-check-a.mjs DIRECTORY VERSION`.
-The probes require dotted code identifiers such as `None.internal` to pass,
-and lowercase/uppercase private hostnames to block in every native asset slot.
-Bare PascalCase dotted identifiers are classified as code tokens. Explicit
-URL/SSH authorities and inventory-known identities remain case-insensitive
-network/identity references.
+the JSON receipt to stdout. Native identity tokens are checked only within
+printable ASCII or UTF-16LE string runs of at least eight characters, like
+`strings -n 8`. Short instruction-byte fragments are not customer text. Help
+and npm text are scanned in full, including short identity names. Internal
+record identifiers retain their existing binary scan.
+
+Bare PascalCase dotted identifiers such as `None.internal` are classified as
+code tokens. Explicit URL/SSH authorities and inventory-known identities
+remain case-insensitive network/identity references. The release E2E journey
+provides regression coverage; local negative results are recorded in the
+evidence document.

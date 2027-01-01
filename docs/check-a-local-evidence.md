@@ -130,8 +130,45 @@ The failing GitHub-runner candidate in run 53132400933 reported only
 is a concatenated runtime/code token. The hostname classifier now distinguishes
 bare PascalCase dotted identifiers from network references, while retaining
 case-insensitive checks for explicit URL/SSH authorities and known identities.
-`node scripts/probe-check-a.mjs /tmp/engram-candidate 0.2.10` runs the complete
+Temporary local full-payload probes ran the complete
 checker against native assets with injected `None.internal`, `Some.internal`
 and `Result.internal` (must pass), and against six real private-hostname forms,
-including uppercase (must block in every native slot). Both probe cases pass.
+including uppercase (must block in every native slot). Both probe cases passed.
 No allowlist exception was added. The ordinary clean payload still passes.
+
+## Printable native identity scan
+
+Re-review found short identity names in arbitrary instruction bytes. Native
+identity matching now uses printable ASCII and UTF-16LE runs of at least eight
+characters (`strings -n 8` style). The checker still scans all help and npm text,
+including short names; it does not apply this filter to internal record IDs.
+The code comment describes hashes as keeping internal names out of plain text
+for readers, with no secrecy claim. No secret, HMAC, allowlist exception or
+history rewrite was introduced. The standalone probe script was deleted;
+the existing release E2E journey supplies regression coverage.
+
+The repaired native scanner was run on all 15 published platform assets from
+v0.2.11 through v0.2.15. Every local file's SHA-256 matched the GitHub release
+asset digest. All 15 had **zero identity findings**. Injected identity text in
+long printable ASCII and UTF-16LE strings still produced identity findings;
+a short instruction fragment did not. The ordinary candidate passed again,
+and all six existing negative cases in the table above still exited 1 with
+their expected findings.
+
+| Release | Native asset | SHA-256 | Identity findings |
+| --- | --- | --- | --- |
+| v0.2.11 | `engram-aarch64-apple-darwin` | `ff2eb93e1865478dd84c42fcbd623048c54245f659754e6aa7952d88ef71666a` | 0 |
+| v0.2.11 | `engram-x86_64-pc-windows-msvc.exe` | `4d99c2bf71738ba808f6fa2ac90d387144d0f1e8778c97fb1c26dea8d3f7773e` | 0 |
+| v0.2.11 | `engram-x86_64-unknown-linux-gnu` | `7964c42b507a16365f81ca683c5089466acf407f5c75e81c1f3c61c195c7c924` | 0 |
+| v0.2.12 | `engram-aarch64-apple-darwin` | `cdd1eafde7f5ca8503c4a0c09b1db0e89e6870e09f9225885728ec3607492634` | 0 |
+| v0.2.12 | `engram-x86_64-pc-windows-msvc.exe` | `535654244ad50a8133cd0ff0af955f87b3698f533c5bb15708891c3d24c1e4ce` | 0 |
+| v0.2.12 | `engram-x86_64-unknown-linux-gnu` | `72807aba640af675f84b3dd1655f3207ed73f2cfed55f8e22c173c5c6a5dffb4` | 0 |
+| v0.2.13 | `engram-aarch64-apple-darwin` | `67f449805c2d6bbc9dbacaf89ec6d5031c909738cb5234b118b1f737af0ac264` | 0 |
+| v0.2.13 | `engram-x86_64-pc-windows-msvc.exe` | `0b577f784523125504410ca17143ddb24e25dee8b6cc44fd234bda8b79e2c814` | 0 |
+| v0.2.13 | `engram-x86_64-unknown-linux-gnu` | `09210baec6ee851c18e3719d2a885f2dc0d43aff9ad17e9609db30a3540e005a` | 0 |
+| v0.2.14 | `engram-aarch64-apple-darwin` | `d0597572c8eb07e2ed2bf5b64f54c2bb7fce87339c39e02902a6444f230a3a18` | 0 |
+| v0.2.14 | `engram-x86_64-pc-windows-msvc.exe` | `625eeabb47e36a1c1ec30d488a18d0a99410a5fb0a24ae4031af672157bb870e` | 0 |
+| v0.2.14 | `engram-x86_64-unknown-linux-gnu` | `4e75c534e5e0e350accdeaee30a55d4b8ad64e845cf361b3856263d42948515e` | 0 |
+| v0.2.15 | `engram-aarch64-apple-darwin` | `a559dfda65cae69c76e8b982f50d69ec935cd259e7829186deb20190242b7d22` | 0 |
+| v0.2.15 | `engram-x86_64-pc-windows-msvc.exe` | `95f26afa84736f3f831b11c422a499172d063ce75a0df706fc132ca7a157e725` | 0 |
+| v0.2.15 | `engram-x86_64-unknown-linux-gnu` | `17774f98d9a3e2dda1fba24fc16ce7a59aa9fd53224fffc7b1d4adaac2696468` | 0 |
