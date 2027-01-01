@@ -37,9 +37,9 @@ async function url(file, ref) {
   else references.push({file, reference: ref, resolution: 'public web'});
 }
 // Hashes keep the private topology itself out of this public checker.
-const privateTokens = new Set(['2c8c4f00dee0bb25cb5cda2ef243456e7fa9a11dbb37a24b159d3c35177a0393', 'b6ff9914366deb5d4d4a43d7d44c85ec462977d28600694816168ff707ade897', '64b4d0f47c93ce23d157e68a58767356283dc9b63c459d45d0e0e39b3a64b9b9']);
+const privateTokens = new Set(['fe05771a3d1c86c1f2849cb099d8f5377f65e461ba999dbacf8337cdd501743e', '8b3d8d8d557b66d3a2524117171e1ad4cb6affb18b29f5ef2196755736d649ef', '2c8c4f00dee0bb25cb5cda2ef243456e7fa9a11dbb37a24b159d3c35177a0393', 'b6ff9914366deb5d4d4a43d7d44c85ec462977d28600694816168ff707ade897', '64b4d0f47c93ce23d157e68a58767356283dc9b63c459d45d0e0e39b3a64b9b9']);
 function identifiers(file, text) {
-  for (const m of text.matchAll(/\b(?:wi|asg|art|att|dr|s)_[a-f0-9]{8}(?:-[a-f0-9-]+)?\b/gi)) fail(file, m[0], 'Internal record identifier');
+  for (const m of text.matchAll(/\b(?:wi|asg|art|att|dr|s|w|nb|nbt)_[a-f0-9]{8}(?:-[a-f0-9-]+)?\b/gi)) fail(file, m[0], 'Internal record identifier');
   for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9_-]*/g)) if (privateTokens.has(hash(m[0].toLowerCase()))) fail(file, m[0], 'Internal identity');
   for (const m of text.matchAll(/\b[\w.-]+\.(?:ts\.net|internal|local|lan|home\.arpa)\b/gi)) fail(file, m[0], 'Internal hostname');
 }

@@ -102,3 +102,23 @@ or version reconciliation was attempted.
 | `engram-x86_64-pc-windows-msvc.exe` | `8162db467dff1a6e12c6bffca8020fbccab9dbaf49f61e68915be99f2279badc` |
 | `clickety-clacks-engram-0.2.10.tgz` | `295c1f6548aa6d8bcbd95e63742d0ad62f1fcce01e3b4e6ef2d634d27e07adba` |
 | `engram.rb` | `e546145c4c8a64d7a584749500f8a7259ffc97a92421ca3bde560133cfc12598` |
+
+## Independent review repairs
+
+The Check A job now explicitly grants `contents: write`, as required by
+GitHub's [generate-notes API](https://docs.github.com/en/rest/releases/releases#generate-release-notes-content-for-a-release).
+The permission is scoped to that job; the workflow default stays read-only.
+No publication workflow was run to verify this permission change.
+
+The identifier scan includes wake and notice-batch prefixes as well as work,
+assignment, artifact, attest, decision and session prefixes. The hashed private
+identity inventory includes all four known internal hosts and the owner user
+identifier. Local probes verify the previously missing names and prefixes are
+findings without putting private names into public fixtures or the allowlist.
+The PR description's internal record markers were removed.
+
+After these repairs, the original clean candidate and six isolated negative
+mutations passed again. Five additional identifier probes were rejected.
+A clean run including the public v0.2.15 release notes also exited 0 with no
+findings; those existing notes exercise the supplied-text surface without
+creating a release or invoking a publication workflow.
