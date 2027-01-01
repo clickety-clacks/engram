@@ -41,7 +41,16 @@ const privateTokens = new Set(["04361edad36bac0e881a51901ac65f77e7e7e991781c639f
 function identifiers(file, text) {
   for (const m of text.matchAll(/\b(?:wi|asg|art|att|dr|s|w|nb|nbt)_[a-f0-9]{8}(?:-[a-f0-9-]+)?\b/gi)) fail(file, m[0], 'Internal record identifier');
   for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9_-]*/g)) if (privateTokens.has(hash(m[0].toLowerCase()))) fail(file, m[0], 'Internal identity');
-  for (const m of text.matchAll(/\b[\w.-]+\.(?:ts\.net|internal|local|lan|home\.arpa)\b/gi)) fail(file, m[0], 'Internal hostname');
+  for (const m of text.matchAll(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:ts\.net|internal|local|lan|home\.arpa)\b/gi)) {
+    // Bare PascalCase dotted tokens can be concatenated runtime/code text
+    // (e.g. None.internal), rather than network references. URL authorities,
+    // SSH destinations and known inventory identities remain case-insensitive.
+    const prefix = text.slice(Math.max(0, m.index - 32), m.index);
+    const authority = /(?:[a-z]+:\/\/|@|\bssh\s+)$/i.test(prefix);
+    const pascalIdentifier = /^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\./.test(m[0]);
+    const known = m[0].split('.').some(label => privateTokens.has(hash(label.toLowerCase())));
+    if (!pascalIdentifier || authority || known) fail(file, m[0], 'Internal hostname');
+  }
 }
 const helps = new Map();
 let binary;

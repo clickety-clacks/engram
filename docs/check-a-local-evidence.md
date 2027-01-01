@@ -112,8 +112,8 @@ No publication workflow was run to verify this permission change.
 
 The identifier scan includes wake and notice-batch prefixes as well as work,
 assignment, artifact, attest, decision and session prefixes. The hashed private
-identity inventory includes all four known internal hosts and the owner user
-identifier. Local probes verify the previously missing names and prefixes are
+identity inventory covers the topology host inventory and SSH owner user
+identifiers. Local probes verify the previously missing names and prefixes are
 findings without putting private names into public fixtures or the allowlist.
 The PR description's internal record markers were removed.
 
@@ -122,3 +122,16 @@ mutations passed again. Five additional identifier probes were rejected.
 A clean run including the public v0.2.15 release notes also exited 0 with no
 findings; those existing notes exercise the supplied-text surface without
 creating a release or invoking a publication workflow.
+
+## Clean CI candidate diagnosis
+
+The failing GitHub-runner candidate in run 53132400933 reported only
+`None.internal` in each native asset, classified as an internal hostname. That
+is a concatenated runtime/code token. The hostname classifier now distinguishes
+bare PascalCase dotted identifiers from network references, while retaining
+case-insensitive checks for explicit URL/SSH authorities and known identities.
+`node scripts/probe-check-a.mjs /tmp/engram-candidate 0.2.10` runs the complete
+checker against native assets with injected `None.internal`, `Some.internal`
+and `Result.internal` (must pass), and against six real private-hostname forms,
+including uppercase (must block in every native slot). Both probe cases pass.
+No allowlist exception was added. The ordinary clean payload still passes.

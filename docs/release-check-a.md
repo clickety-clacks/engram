@@ -42,3 +42,12 @@ retired by deleting it. Version 0.2.10 never reached npm and is superseded by
 0.2.11 and later. Publishing it under npm's default `latest` tag would move
 customers back to an older version. Reverting the retirement commit restores
 the workflow. The existing tag release workflow is the publication path.
+
+Failed checks print their unallowlisted findings on stderr as well as writing
+the JSON receipt to stdout. To probe native-string classification against a
+prepared local payload, run `node scripts/probe-check-a.mjs DIRECTORY VERSION`.
+The probes require dotted code identifiers such as `None.internal` to pass,
+and lowercase/uppercase private hostnames to block in every native asset slot.
+Bare PascalCase dotted identifiers are classified as code tokens. Explicit
+URL/SSH authorities and inventory-known identities remain case-insensitive
+network/identity references.
