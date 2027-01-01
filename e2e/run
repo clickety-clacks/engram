@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Submit all three journeys to one disposable shared Linux allocation.
+# Submit every journey to one disposable shared Linux allocation.
 set -euo pipefail
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        component: [cli, npm, proof]
+        component: [cli, npm, proof, release]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
